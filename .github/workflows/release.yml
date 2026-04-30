@@ -1,0 +1,54 @@
+name: Upload ZIP to Release
+
+on:
+  release:
+    types: [created]
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate tag format
+        run: |
+          if [[ ! "$GITHUB_REF" =~ ^refs/tags/v[0-9]+\.[0-9]+\.[0-9]+.*$ ]]; then
+            echo "Error: Tag must be in format v#.#.# (e.g., v1.0.0)"
+            exit 1
+          fi
+          echo "Tag format is valid: $GITHUB_REF"
+
+      - name: Get version from tag
+        id: get_version
+        run: |
+          echo "VERSION=${GITHUB_REF#refs/tags/v}" >> $GITHUB_OUTPUT
+          echo "TAG_NAME=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+
+      - name: Update manifest version
+        run: |
+          VERSION=${GITHUB_REF#refs/tags/v}
+          sed -i "s/\"version\": \".*\"/\"version\": \"$VERSION\"/" custom_components/ws_mcp_server/manifest.json
+          echo "Updated manifest version to: $VERSION"
+          cat custom_components/ws_mcp_server/manifest.json
+
+      - name: Create ZIP
+        run: |
+          cd custom_components/ws_mcp_server
+          zip -r ../../ws_mcp_server_r.zip . -x "__pycache__/*" "*.pyc"
+          cd ../..
+          ls -la ws_mcp_server_r.zip
+          unzip -l ws_mcp_server_r.zip
+
+      - name: Upload Release Asset
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          upload_url: ${{ github.event.release.upload_url }}
+          asset_path: ./ws_mcp_server_r.zip
+          asset_name: ws_mcp_server_r.zip
+          asset_content_type: application/zip

@@ -1,0 +1,8 @@
+{
+  "name": "Local WebSocket MCP Server",
+  "content_in_root": false,
+  "render_readme": true,
+  "zip_release": true,
+  "filename": "ws_mcp_server_r.zip",
+  "homeassistant": "2025.7.0"
+}

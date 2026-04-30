@@ -1,0 +1,22 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configure Local MCP Server",
+        "description": "HA will expose a WebSocket MCP endpoint at /api/ws_mcp_server/ws. Clients (e.g. stackchan) must authenticate with an HA long-lived access token via Authorization: Bearer <token> header or ?access_token=<token> query parameter.",
+        "data": {
+          "llm_hass_api": "[%key:common::config_flow::data::llm_hass_api%]"
+        },
+        "data_description": {
+          "llm_hass_api": "Select which Home Assistant tool set to expose via MCP. Use 'Assist' for standard voice-assistant controls."
+        }
+      }
+    },
+    "error": {
+      "llm_api_required": "You must select at least one API"
+    },
+    "abort": {
+      "already_configured": "MCP server is already configured. Only one instance is allowed."
+    }
+  }
+}

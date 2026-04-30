@@ -1,0 +1,13 @@
+{
+  "domain": "ws_mcp_server",
+  "name": "Local WebSocket MCP Server",
+  "codeowners": ["@rudyll"],
+  "config_flow": true,
+  "dependencies": ["homeassistant", "http", "conversation"],
+  "documentation": "https://github.com/rudyll/ws_mcp_server_r",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/rudyll/ws_mcp_server_r/issues",
+  "requirements": ["mcp==1.14.1"],
+  "version": "0.1.0"
+}
