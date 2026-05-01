@@ -2,6 +2,7 @@
 
 [![HACS Action](https://github.com/rudyll/ws_mcp_server_r/actions/workflows/hacs.yaml/badge.svg)](https://github.com/rudyll/ws_mcp_server_r/actions/workflows/hacs.yaml)
 [![Validate with hassfest](https://github.com/rudyll/ws_mcp_server_r/actions/workflows/hassfest.yaml/badge.svg)](https://github.com/rudyll/ws_mcp_server_r/actions/workflows/hassfest.yaml)
+[![SafeSkill 50/100](https://img.shields.io/badge/SafeSkill-50%2F100_Use%20with%20Caution-orange)](https://safeskill.dev/scan/rudyll-ws-mcp-server-r)
 
 Home Assistant custom integration that exposes a **WebSocket MCP (Model Context Protocol) server** at `/api/ws_mcp_server/ws`.
 
