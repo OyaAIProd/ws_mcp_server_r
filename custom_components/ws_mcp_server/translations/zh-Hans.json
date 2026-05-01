@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "配置本地 MCP 服务器",
-        "description": "HA 将在 /api/ws_mcp_server/ws 开放 WebSocket MCP 接入点。客户端（如 stackchan）需携带 HA 长期令牌连接，认证方式：Authorization: Bearer <令牌> 或 URL 参数 ?access_token=<令牌>。",
+        "description": "HA 将在 /api/ws_mcp_server/ws 开放 WebSocket MCP 接入点。客户端（如 stackchan）需携带 HA 长期令牌连接，认证方式：Authorization: Bearer 标头 或 URL 参数 ?access_token。",
         "data": {
           "llm_hass_api": "[%key:common::config_flow::data::llm_hass_api%]"
         },

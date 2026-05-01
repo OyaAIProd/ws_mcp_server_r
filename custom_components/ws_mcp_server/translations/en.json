@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Configure Local MCP Server",
-        "description": "HA will expose a WebSocket MCP endpoint at /api/ws_mcp_server/ws. Clients (e.g. stackchan) must authenticate with an HA long-lived access token via Authorization: Bearer <token> header or ?access_token=<token> query parameter.",
+        "description": "HA will expose a WebSocket MCP endpoint at /api/ws_mcp_server/ws. Clients (e.g. stackchan) must authenticate with an HA long-lived access token via the Authorization: Bearer header or the ?access_token query parameter.",
         "data": {
           "llm_hass_api": "[%key:common::config_flow::data::llm_hass_api%]"
         },
